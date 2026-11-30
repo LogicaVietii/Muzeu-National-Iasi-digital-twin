@@ -53,6 +53,23 @@ Week 9 presents the **main idea, design, reason for using VR, grayboxed 3D envir
 
 **Earlier prototype recording:** [tema6.mkv](video/tema6.mkv).
 
+### Week 10 — Inventory System & Interaction UI Redesign
+
+Week 10 focuses on making the VR experience more comfortable to use and giving visitors a way to collect virtual representations of the artifacts they discover.
+
+**Completed for Week 10:**
+- Redesigned the world-space exhibit interaction menu with a more polished visual style and larger, easier-to-select buttons.
+- Added a **Store** action to collect a virtual representation of a selected exhibit without removing the original object from its pedestal.
+- Added an **Inventory** action accessible from the exhibit menu, suitable for VR controller interaction.
+- Added the **I** keyboard shortcut to open or close the inventory while using the XR Device Simulator.
+- Built an inventory screen listing the collected artifacts.
+- Added interactive **3D previews** and the **original exhibit descriptions** to the inventory view.
+- Kept the existing View, Grab, Rotate, Zoom, Return to stand and Explore interactions available.
+
+**Current scope:** the inventory supports the four main exhibits and stores collected items only for the current application session. Persistent saves, additional collectible exhibits and final Meta Quest 2 UI validation are planned.
+
+**Implementation:** `Assets/Scripts/MuseumTwin/Scripts/MuseumInventoryUI.cs` is an additional component attached to the existing `MuseumExhibitInteractions` object; the primary exhibit interaction and Explore scripts remain separate.
+
 ## Project Description & Purpose of VR
 
 The goal is to create a virtual museum inspired by the Palace of Culture in Iași, where visitors can move between exhibitions, learn about historical objects, and experience activities that would be difficult with fragile real artifacts.
@@ -68,7 +85,10 @@ VR is used for spatial presence, intuitive controller-based exploration, visuali
 - View copies of exhibits, rotate and zoom.
 - Grab exhibits and return them to their original stands.
 - Four independent educational Explore demonstrations.
-- World-space menus with improved positioning to reduce obstruction.
+- Redesigned world-space menus with larger buttons and improved placement to reduce obstruction.
+- **Store** collectible representations of the four main artifacts without removing the originals from their stands.
+- Open a virtual **Inventory** with the **I** key in the simulator or the **Inventory** button in VR.
+- Inspect collected objects as 3D models and read their associated exhibit descriptions.
 - Unity XR Device Simulator support for prototype testing.
 
 ## Current Prototype
@@ -99,9 +119,21 @@ The models and demonstrations are simplified educational approximations, not his
 3. Select **View** to inspect an exhibit copy with rotation and zoom.
 4. Select **Grab** to manipulate the exhibit, then **Return to stand** to reset it.
 5. Select **Explore** to activate the exhibit-specific demonstration.
-6. Close the interaction and continue visiting the museum.
+6. Select **Store** to save a virtual representation of the current exhibit in the inventory; the exhibit itself remains on its pedestal.
+7. Open **Inventory** with the menu button or by pressing **I** in the XR Device Simulator.
+8. Select a stored artifact to view its 3D model and the same description shown in the exhibit menu.
+9. Close the inventory and continue exploring the museum.
 
-The common interaction logic is in `Assets/Scripts/MuseumTwin/Scripts/MuseumExhibitInteractions.cs`. Each Explore experience has a separate C# script.
+The common interaction logic is in `Assets/Scripts/MuseumTwin/Scripts/MuseumExhibitInteractions.cs`. Each Explore experience has a separate C# script. The UI redesign and inventory are provided by `Assets/Scripts/MuseumTwin/Scripts/MuseumInventoryUI.cs`.
+
+### Collectible Artifact Inventory (Week 10)
+
+- **Store:** adds the selected exhibit to the visitor's inventory without moving or disabling the physical display object.
+- **Inventory:** opens a panel with the collected artifacts and enables viewing each item's model and historical description.
+- **3D previews:** show a copy of the same exhibit model used in the museum.
+- **Controls:** press **I** in the Unity simulator, or use the on-screen Inventory button with a VR controller.
+- **Session-only collection:** the contents are not yet saved between app launches; the collection starts empty on a new run.
+- **Supported items:** the four principal exhibits (sundial, monoxyl boat, amphora and mammoth skull).
 
 ## Technologies
 
@@ -114,11 +146,11 @@ The common interaction logic is in `Assets/Scripts/MuseumTwin/Scripts/MuseumExhi
 
 ## Asset Sources & AI Assistance
 
-**Developed/integrated for the project:** five-room graybox, stands, corridors, primitive decorative exhibits, scene configuration, information panels, interaction flow, and C# exhibit demos.
+**Developed/integrated for the project:** five-room graybox, stands, corridors, primitive decorative exhibits, scene configuration, information panels, interaction flow, C# exhibit demos, redesigned interaction UI and collectible inventory system.
 
 **External sources:** Unity XR Interaction Toolkit, OpenXR, XR Device Simulator starter/sample assets, and hand/controller assets reused from an earlier course laboratory.
 
-**AI-assisted development (ChatGPT):** assistance with parts of the C# scripts, debugging, troubleshooting, and creation of some simplified 3D exhibit models, including the full-body mammoth reconstruction. All components were integrated and tested iteratively by the developer. **AI is not a runtime feature of the museum application.**
+**AI-assisted development (ChatGPT):** assistance with parts of the C# scripts, debugging, troubleshooting, UI/inventory implementation and creation of some simplified 3D exhibit models, including the full-body mammoth reconstruction. All components were integrated and tested iteratively by the developer. **AI is not a runtime feature of the current museum application**; a voice guide is a future proposal.
 
 ## Testing and Current Limitations
 
@@ -127,9 +159,10 @@ The common interaction logic is in `Assets/Scripts/MuseumTwin/Scripts/MuseumExhi
 - Exhibit selection, information menus, View, Rotate, Zoom, Grab and Return to stand.
 - Mammoth reconstruction, monoxyl construction stages, sundial shadow demo and original-mesh amphora shattering.
 - Fixes to corridor openings, floating objects, preview placement and menu accessibility.
+- Larger exhibit-menu buttons, Store functionality and inventory viewing with 3D previews and descriptions in the Unity simulator.
 
 **Remaining work:**
-- Final testing of all interactions on Meta Quest 2.
+- Validate the new inventory and redesigned menus, together with all other interactions, on Meta Quest 2.
 - Standalone Android APK validation and frame-rate profiling.
 - Detailed architecture, materials, lighting, labels and accessibility refinements.
 - Historical verification of artifact descriptions and model provenance.
@@ -147,7 +180,7 @@ The common interaction logic is in `Assets/Scripts/MuseumTwin/Scripts/MuseumExhi
 | 7 | Enhanced exhibit UI and interactions | Completed |
 | 8 | Five connected rooms and View / Grab controls | Completed |
 | **9** | **Functional prototype, four Explore demonstrations, Week 9 PowerPoint with videos** | **Completed in Unity simulator** |
-| 10 | Meta Quest 2 validation, optimization and finishing | Planned |
+| **10** | **Redesigned exhibit UI, Store button and 3D artifact inventory** | **Implemented in Unity prototype; Quest 2 validation pending** |
 
 ## Weekly Updates
 
@@ -177,13 +210,23 @@ The common interaction logic is in `Assets/Scripts/MuseumTwin/Scripts/MuseumExhi
 - Prepared the [Week 9 presentation with embedded video](video/MuseumTwin_Prezentare_Video.pptx), located in the [`video/`](video/) folder.
 - Presented the VR purpose, scene design, grayboxing, asset provenance, AI assistance, functional testing and next implementation steps.
 
+### Week 10 — Inventory System & UI Redesign
+
+- Updated the exhibit interaction menus with a more polished style and larger controls suitable for VR.
+- Added a **Store** button so visitors can collect representations of exhibits while the originals remain on display.
+- Added an **Inventory** button and the **I** key shortcut in the simulator.
+- Built a collection panel that displays stored artifacts, interactive 3D model previews and their existing historical descriptions.
+- Integrated the inventory as an independent component, keeping View, Grab and the four Explore demonstrations intact.
+- Confirmed the feature in the Unity prototype; standalone headset usability, controller reachability and persistence require further work.
+
 ## Future Improvements
 
+- **3D scan the Museum of History in Iași** to replace the current illustrative graybox with a more faithful reconstruction, subject to museum access and permissions.
+- Develop **more unique educational interactions** for newly added historical artifacts.
+- Introduce a **voice museum guide** that can provide exhibit explanations, answer visitors' questions and assist navigation.
+- Expand the **inventory** with more collectibles, categories and persistent storage between application sessions.
 - Test and optimize the complete experience for standalone Meta Quest 2.
-- Improve museum architecture, material quality, lighting and signage.
-- Verify historical descriptions and refine educational explanations.
-- Improve world-space menu readability and accessibility.
-- Expand the museum with additional exhibits after stabilizing the core prototype.
+- Improve architectural materials, lighting, signage, accessibility and historical accuracy.
 
 ## Repository
 
